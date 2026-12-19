@@ -121,19 +121,15 @@ final class GradientControlWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float deltaTracker
-    ) {
-        boolean highlighted = isHoveredOrFocused();
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        boolean highlighted = isHovered;
         int outer = highlighted ? 0xFFF2F2F2 : BORDER;
         int background = switch (kind) {
             case BUTTON -> !active ? GREEN_PRESSED : highlighted ? GREEN_HOVER : GREEN;
             case RADIO -> selected.getAsBoolean() ? 0xFF315F27 : highlighted ? 0xFF4A4D51 : PANEL;
             default -> highlighted ? 0xFF4A4D51 : PANEL;
         };
+
         graphics.fill(getX(), getY(), getX() + width, getY() + height, outer);
         graphics.fill(getX() + 2, getY() + 2, getX() + width - 2, getY() + height - 2, background);
 

@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -54,7 +54,7 @@ public class RandomBlockPlacementClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(
 				VanillaHudElements.CROSSHAIR,
 				ICON_LAYER_ID,
-				(graphics, deltaTracker) -> {
+				graphics -> {
 					if (randomPlacementMode || gradientPlacementMode) {
 						renderIcon(graphics);
 					}
@@ -171,7 +171,7 @@ public class RandomBlockPlacementClient implements ClientModInitializer {
 		int[] pos = config.getIconPosition(screenWidth, screenHeight);
 
 		graphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				gradientPlacementMode ? GRADIENT_ICON_TEXTURE : ICON_TEXTURE,
 				pos[0], pos[1],
 				0.0f, 0.0f,

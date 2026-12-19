@@ -52,8 +52,9 @@ public class GradientSettingsScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTracker) {
-        super.extractBackground(graphics, mouseX, mouseY, deltaTracker);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+
         int panelWidth = Math.min(PANEL_MAX_WIDTH, width - PANEL_MARGIN * 2);
         int panelHeight = Math.min(PANEL_MAX_HEIGHT, height - PANEL_MARGIN * 2);
         int panelLeft = (width - panelWidth) / 2;
@@ -63,7 +64,9 @@ public class GradientSettingsScreen extends Screen {
                 0xD0000000);
         graphics.fill(panelLeft, panelTop, panelLeft + panelWidth, panelTop + panelHeight, 0xF0222427);
         graphics.fill(panelLeft, panelTop, panelLeft + 4, panelTop + panelHeight, 0xFF438C2C);
+
         graphics.text(font, title, panelLeft + 18, panelTop + 17, 0xFFF2F2F2);
+
         graphics.fill(
                 panelLeft + 12,
                 panelTop + HEADER_HEIGHT - 1,

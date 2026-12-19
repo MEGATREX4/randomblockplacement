@@ -50,10 +50,10 @@ dependencies {
 }
 
 processResources {
-	inputs.property "version", project.version
-
+	def modVersion = project.version
+	inputs.property "version", modVersion
 	filesMatching("fabric.mod.json") {
-		expand "version": inputs.properties.version
+		expand "version": modVersion
 	}
 }
 
@@ -72,10 +72,10 @@ java {
 }
 
 jar {
-	inputs.property "archivesName", project.base.archivesName
-
+	def archives = project.base.archivesName.get()
+	inputs.property "archivesName", archives
 	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}"}
+		rename { "${it}_${archives}" }
 	}
 }
 

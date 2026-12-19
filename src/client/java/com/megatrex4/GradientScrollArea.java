@@ -48,20 +48,19 @@ final class GradientScrollArea extends AbstractScrollArea {
     }
 
     @Override
-    protected void extractWidgetRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float deltaTracker
-    ) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         positionControls();
+
         graphics.fill(getX(), getY(), getRight(), getBottom(), TRACK);
         graphics.enableScissor(getX(), getY(), getRight() - SCROLLBAR_WIDTH, getBottom());
+
         drawContentLabels(graphics);
         drawPalette(graphics);
+
         for (GradientControlWidget control : controls) {
-            control.extractRenderState(graphics, mouseX, mouseY, deltaTracker);
+            control.extractRenderState(graphics);
         }
+
         graphics.disableScissor();
         drawScrollbar(graphics);
     }
